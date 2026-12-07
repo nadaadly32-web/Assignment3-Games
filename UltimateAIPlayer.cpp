@@ -1,4 +1,27 @@
+#include"UltimateAIPlayer.h"
+#include "UltimateBoard.h"
+#include <algorithm>
+#include <limits>
+using namespace std;
+using namespace bgf;
 
+UltimateAIPlayer::UltimateAIPlayer(string name, char symbol) 
+: Player<char>(name, symbol, PlayerType::AI){}
+
+char UltimateAIPlayer::opponent_symbol() const{
+    return (this->symbol == 'X') ? 'O' : 'X';
+}
+
+//calculate score of a winning line
+int UltimateAIPlayer::evaluateLine(int own, int empty, int bigMark, int smallMark) const{
+    if (own == 2 && empty == 1)
+        return bigMark;
+
+    if (own == 1 && empty == 2)
+        return smallMark;
+
+    return 0;
+}
 
 int UltimateAIPlayer::evaluate(const Board<char>& board) const{
     // STEP 1: Create temporary players.
@@ -225,4 +248,48 @@ int UltimateAIPlayer::minimax(Board<char>& board, int depth, bool is_maximizing,
             return evaluate(board);
         return bestScore;
     }
+}
+
+std::optional<Move<char>> UltimateAIPlayer::choose_move(){
+    // STEP 1: Get the actual game board.
+    const Board<char>* currentBoard = this->get_board_ptr();
+
+    if (currentBoard == nullptr)
+        return nullopt;
+
+    // STEP 2: Get all legal moves for the AI.
+    vector<Move<char>> moves = currentBoard->get_valid_moves(this->symbol);
+
+    if (moves.empty())
+        return nullopt;
+
+    // STEP 3: Prepare variables to remember the best move.
+    int bestScore = numeric_limits<int>::lowest();
+
+    optional<Move<char>> bestMove = nullopt;
+
+    // STEP 4: Try every possible move.
+    for (const Move<char>& move : moves){
+        // Create a separate copy of the board.
+        unique_ptr<Board<char>> simulatedBoard = currentBoard->clone();
+
+        if (simulatedBoard == nullptr)
+            return nullopt;
+
+        // Apply this candidate move to the copied board.
+        if (!simulatedBoard->update_board(move))
+            continue;
+
+        // STEP 5: Ask Minimax to evaluate what happens next.
+        // The opponent plays next, so is_maximizing = false.
+        int score = minimax(*simulatedBoard, 1, false, bestScore, numeric_limits<int>::max());
+
+        // STEP 6: Keep the move if its score is better.
+        if (score > bestScore){
+            bestScore = score;
+            bestMove = move;
+        }
+    }
+    // STEP 7: Return the best move.
+    return bestMove;
 }
