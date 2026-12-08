@@ -15,14 +15,35 @@ void UltimateConsoleUI::display_message(const string& message)
     cout << message << endl;
 }
 
+PlayerType UltimateConsoleUI::choose_type(const string& label)
+{
+    int choice;
+
+    cout << "Choose " << label << " type:\n"
+         << "1. Human\n"
+         << "2. Random Computer\n> ";
+
+    while (!(cin >> choice) || choice < 1 || choice > 2)
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid choice. Enter 1 or 2: ";
+    }
+
+    if (choice == 2)
+        return PlayerType::RANDOM;
+
+    return PlayerType::HUMAN;
+}
+
 array<shared_ptr<Player<char>>, 2>
 UltimateConsoleUI::setup_players()
 {
     string name1 = prompt_player_name("Player X");
-    PlayerType type1 = prompt_player_type("Player X");
+    PlayerType type1 = choose_type("Player X");
 
     string name2 = prompt_player_name("Player O");
-    PlayerType type2 = prompt_player_type("Player O");
+    PlayerType type2 = choose_type("Player O");
 
     shared_ptr<Player<char>> p1;
     shared_ptr<Player<char>> p2;
@@ -106,31 +127,42 @@ void UltimateConsoleUI::display_board_matrix(
     if (m.size() != 9)
         return;
 
-    cout << "\n========== ULTIMATE TIC TAC TOE ==========\n";
-
-    cout << "       0   1   2     3   4   5     6   7   8\n";
-
     for (int r = 0; r < 9; r++)
-    {
         if (m[r].size() != 9)
             return;
 
-        cout << " " << r << "  |";
+    string thick = "     ++===+===+===++===+===+===++===+===+===++\n";
+    string thin  = "     ||---+---+---||---+---+---||---+---+---||\n";
+
+    cout << "\n     ========== ULTIMATE TIC TAC TOE =========\n\n";
+
+    // Column numbers
+    cout << "        0   1   2    3   4   5    6   7   8\n";
+
+    for (int r = 0; r < 9; r++)
+    {
+        // Double line before each group of 3 rows
+        if (r % 3 == 0)
+            cout << thick;
+        else
+            cout << thin;
+
+        // Row number
+        cout << "  " << r << "  ||";
 
         for (int c = 0; c < 9; c++)
         {
             cout << " " << m[r][c] << " ";
 
-            if (c == 2 || c == 5)
+            // Double wall after each group of 3 columns
+            if (c % 3 == 2)
+                cout << "||";
+            else
                 cout << "|";
         }
 
-        cout << "|\n";
-
-        if (r == 2 || r == 5)
-            cout << "     -----------------------------------------\n";
+        cout << "\n";
     }
 
-    cout << endl;
+    cout << thick << "\n";
 }
-cpp

@@ -6,7 +6,7 @@
 #include <random>
 using namespace std;
 
-ObstacleBoard::ObstacleBoard(): Board<char>(SIZE, SIZE, EMPTY) {
+ObstacleBoard::ObstacleBoard(): Board<char>(6, 6, ' '){
     srand(time(0));
 }
 
