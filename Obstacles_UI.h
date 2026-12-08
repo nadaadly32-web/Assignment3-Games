@@ -3,12 +3,15 @@
 
 #include "BoardGame_Framework.h"
 
+using namespace bgf;
 using namespace std;
 
 class ObstaclesUI : public bgf::ConsoleUI<char>
 {
 public:
     ObstaclesUI();
+
+    PlayerType choose_type(const string& label);
 
     array<shared_ptr<bgf::Player<char>>, 2> setup_players() override;
 
