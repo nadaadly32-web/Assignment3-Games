@@ -1,0 +1,57 @@
+#include <iostream>
+using namespace std;
+
+void runObstaclesGame();
+void runUltimateGame();
+
+int main()
+{
+    int choice;
+
+    do
+    {
+        cout << "\n========== BOARD GAMES ==========\n";
+        cout << "1. Numerical Tic-Tac-Toe\n";
+        cout << "2. Obstacles Tic-Tac-Toe\n";
+        cout << "3. Infinity Tic-Tac-Toe\n";
+        cout << "4. Ultimate Tic-Tac-Toe\n";
+        cout << "5. Memory Tic-Tac-Toe\n";
+        cout << "6. Exit\n";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                cout << "Numerical Tic-Tac-Toe is not implemented yet.\n";
+                break;
+
+            case 2:
+                runObstaclesGame();
+                break;
+
+            case 3:
+                cout << "Infinity Tic-Tac-Toe is not implemented yet.\n";
+                break;
+
+            case 4:
+                runUltimateGame();
+                break;
+
+            case 5:
+                cout << "Memory Tic-Tac-Toe is not implemented yet.\n";
+                break;
+
+            case 6:
+                cout << "Goodbye!\n";
+                break;
+
+            default:
+                cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 6);
+
+    return 0;
+}
