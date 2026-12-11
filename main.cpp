@@ -1,11 +1,10 @@
 #include "BoardGame_Framework.h"
-#include "ObstacleBoard.h"
-#include "Obstacles_UI.h"
-#include "UltimateBoard.h"
-#include "UltimateUI.h"
+#include "Obstacle_XO.h"
+#include "Ultimate_XO.h"
 #include <memory>
 #include <iostream>
 using namespace std;
+using namespace bgf;
 
 void runObstaclesGame(){
     auto ui = make_shared<ObstaclesUI>();
@@ -13,7 +12,7 @@ void runObstaclesGame(){
 
     auto players = ui->setup_players();
 
-    bgf::GameEngine<char> game(board, players, ui);
+    GameEngine<char> game(board, players, ui);
 
     game.run();
 }
@@ -23,7 +22,7 @@ void runUltimateGame(){
 
     auto players = ui->setup_players();
 
-    bgf::GameEngine<char> game(board, players, ui);
+    GameEngine<char> game(board, players, ui);
 
     game.run();
 }

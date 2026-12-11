@@ -1,5 +1,12 @@
 #pragma once
 #include"BoardGame_Framework.h"
+#include <iostream>
+#include <string>
+#include <algorithm>
+#include <array>
+#include <memory>
+#include <optional>
+#include <vector>
 using namespace bgf;
 
 class ObstacleBoard : public Board<char> {
@@ -21,4 +28,16 @@ class ObstacleBoard : public Board<char> {
         bool is_draw(const Player<char>& player) const override;
         std::vector<Move<char>> get_valid_moves(char symbol) const override; 
         std::unique_ptr<Board<char>> clone() const override; 
+};
+
+class ObstaclesUI : public bgf::ConsoleUI<char>
+{
+public:
+    ObstaclesUI();
+
+    PlayerType choose_type(const std::string& label);
+
+    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
+
+    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
 };

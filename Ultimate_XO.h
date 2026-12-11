@@ -6,6 +6,7 @@
 #include <vector>
 #include <optional>
 #include <utility>
+using namespace bgf;
 
 class UltimateBoard : public bgf::Board<char> {
 private:
@@ -45,4 +46,20 @@ public:
     std::optional<std::pair<int, int>> get_forced_board() const;
 
     bool is_small_board_active(int boardRow, int boardCol) const;
+};
+
+class UltimateConsoleUI : public ConsoleUI<char>
+{
+public:
+    UltimateConsoleUI();
+
+    void display_message(const std::string& message) override;
+
+    void display_board_matrix(const std::vector<std::vector<char>>& matrix) const override;
+
+    PlayerType choose_type(const std::string& label);
+
+    std::array<std::shared_ptr<Player<char>>, 2> setup_players() override;
+
+    std::optional<Move<char>> get_human_move(const Player<char>& player) override;
 };
