@@ -21,6 +21,7 @@ void runObstaclesGame(){
 
     game.run();
 }
+
 void runUltimateGame(){
     auto ui = make_shared<UltimateConsoleUI>();
     auto board = make_shared<UltimateBoard>();
@@ -83,16 +84,15 @@ int main()
     do
     {
         cout << "\n========== BOARD GAMES ==========\n";
-        cout << "1. Numerical Tic-Tac-Toe\n";
-        cout << "2. Obstacles Tic-Tac-Toe\n";
-        cout << "3. Infinity Tic-Tac-Toe\n";
-        cout << "4. Ultimate Tic-Tac-Toe\n";
-        cout << "5. Memory Tic-Tac-Toe\n";
-        cout << "6. Five-by-Five Tic-Tac-Toe\n";
-        cout << "7. Word Tic-Tac-Toe\n";
-        cout << "8. Misere Tic-Tac-Toe\n";
-        cout << "9. Diamond Tic-Tac-Toe\n";
-        cout << "10. Exit\n";
+        cout << "1. Obstacles Tic-Tac-Toe\n";
+        cout << "2. Infinity Tic-Tac-Toe\n";
+        cout << "3. Ultimate Tic-Tac-Toe\n";
+        cout << "4. SUS Tic-Tac-Toe\n";
+        cout << "5. Five-by-Five Tic-Tac-Toe\n";
+        cout << "6. Word Tic-Tac-Toe\n";
+        cout << "7. Misere Tic-Tac-Toe\n";
+        cout << "8. Diamond Tic-Tac-Toe\n";
+        cout << "9. Exit\n";
 
         cout << "\nEnter your choice: ";
         cin >> choice;
@@ -100,42 +100,38 @@ int main()
         switch (choice)
         {
             case 1:
-                cout << "Numerical Tic-Tac-Toe is not implemented yet.\n";
-                break;
-
-            case 2:
                 runObstaclesGame();
                 break;
 
-            case 3:
+            case 2:
                 cout << "Infinity Tic-Tac-Toe is not implemented yet.\n";
                 break;
 
-            case 4:
+            case 3:
                 runUltimateGame();
                 break;
 
-            case 5:
+            case 4:
                 cout << "Memory Tic-Tac-Toe is not implemented yet.\n";
                 break;
 
-            case 6:
+            case 5:
                 runFiveByFiveGame();
                 break;
 
-            case 7:
+            case 6:
                 runWordGame();
                 break;
 
-            case 8:
+            case 7:
                 runMisere_game();
                 break;
             
-            case 9:
+            case 8:
                runDiamondGame() ;
                 break;
 
-            case 10:
+            case 9:
                 cout << "Goodbye!\n";
                 break;
 
