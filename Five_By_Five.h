@@ -16,7 +16,6 @@ private:
 
 public:
     FiveByFiveBoard();
-
     bool update_board(const Move<char>& move) override;
 
     bool is_win(const Player<char>& player) const override;
@@ -35,8 +34,6 @@ public:
     array<shared_ptr<Player<char>>, 2> setup_players() override;
     optional<Move<char>> get_human_move(const Player<char>& player) override;
 };
-
-
 
 class FiveByFiveAI : public Player<char> {
 private:
