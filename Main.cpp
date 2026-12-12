@@ -1,6 +1,8 @@
 #include "BoardGame_Framework.h"
 #include "Obstacle_XO.h"
 #include "Ultimate_XO.h"
+#include "SUS_game.h"
+#include "FourInRow_game.h"
 #include "Five_By_Five.h"
 #include "Word_Game.h"
 #include "Misere.h"
@@ -21,9 +23,32 @@ void runObstaclesGame(){
 
     game.run();
 }
+
 void runUltimateGame(){
     auto ui = make_shared<UltimateConsoleUI>();
     auto board = make_shared<UltimateBoard>();
+
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
+void runSUSGame(){
+    auto ui = make_shared<SUSConsoleUI>();
+    auto board = make_shared<SUSBoard>();
+
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
+void runFourInRowGame(){
+    auto ui = make_shared<FourInRowConsoleUI>();
+    auto board = make_shared<FourInRowBoard>();
 
     auto players = ui->setup_players();
 
@@ -44,7 +69,6 @@ void runFiveByFiveGame(){
 }
 
 void runWordGame() {
-
     auto ui = make_shared<WordConsoleUI>();
     auto board = make_shared<WordBoard>();
 
@@ -76,23 +100,23 @@ void runDiamondGame() {
     game.run();
 }
 
-int main()
-{
+int main(){
     int choice;
 
-    do
-    {
-        cout << "\n========== BOARD GAMES ==========\n";
-        cout << "1. Numerical Tic-Tac-Toe\n";
-        cout << "2. Obstacles Tic-Tac-Toe\n";
-        cout << "3. Infinity Tic-Tac-Toe\n";
-        cout << "4. Ultimate Tic-Tac-Toe\n";
-        cout << "5. Memory Tic-Tac-Toe\n";
-        cout << "6. Five-by-Five Tic-Tac-Toe\n";
-        cout << "7. Word Tic-Tac-Toe\n";
-        cout << "8. Misere Tic-Tac-Toe\n";
-        cout << "9. Diamond Tic-Tac-Toe\n";
-        cout << "10. Exit\n";
+    do{
+        cout << "\n========== BOARD GAMES ==========\n\n";
+        cout << "1.  Obstacles Tic-Tac-Toe\n";
+        cout << "2.  Infinity Tic-Tac-Toe\n";
+        cout << "3.  Ultimate Tic-Tac-Toe\n";
+        cout << "4.  SUS\n";
+        cout << "5.  Four-In-A-Row\n";
+        cout << "6.  Five-by-Five Tic-Tac-Toe\n";
+        cout << "7.  Word Tic-Tac-Toe\n";
+        cout << "8.  Misere Tic-Tac-Toe\n";
+        cout << "9.  Diamond Tic-Tac-Toe\n";
+        cout << "10. Four-by-Four Tic-Tac-Toe\n";
+        cout << "11. Pyramid Tic-Tac-Toe\n";
+        cout << "12. Exit" << endl;
 
         cout << "\nEnter your choice: ";
         cin >> choice;
@@ -100,23 +124,23 @@ int main()
         switch (choice)
         {
             case 1:
-                cout << "Numerical Tic-Tac-Toe is not implemented yet.\n";
-                break;
-
-            case 2:
                 runObstaclesGame();
                 break;
 
-            case 3:
+            case 2:
                 cout << "Infinity Tic-Tac-Toe is not implemented yet.\n";
                 break;
 
-            case 4:
+            case 3:
                 runUltimateGame();
                 break;
 
+            case 4:
+                runSUSGame();
+                break;
+
             case 5:
-                cout << "Memory Tic-Tac-Toe is not implemented yet.\n";
+                runFourInRowGame();
                 break;
 
             case 6:
@@ -130,12 +154,20 @@ int main()
             case 8:
                 runMisere_game();
                 break;
-        
+            
             case 9:
-                runDiamondGame();
+                runDiamondGame() ;
                 break;
 
             case 10:
+                cout << "not implemented yet";
+                break;
+
+            case 11:
+                cout << "not implemented yet";
+                break;
+
+            case 12:
                 cout << "Goodbye!\n";
                 break;
 
@@ -143,7 +175,7 @@ int main()
                 cout << "Invalid choice!\n";
         }
 
-    } while (choice != 10);
+    } while (choice != 12);
 
     return 0;
 }
