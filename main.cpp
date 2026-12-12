@@ -1,6 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "Obstacle_XO.h"
 #include "Ultimate_XO.h"
+#include "Five_By_Five.h"
 #include <memory>
 #include <iostream>
 using namespace std;
@@ -17,11 +18,22 @@ void runObstaclesGame(){
     game.run();
 }
 void runUltimateGame(){
-     auto ui = make_shared<UltimateConsoleUI>();
+    auto ui = make_shared<UltimateConsoleUI>();
     auto board = make_shared<UltimateBoard>();
 
     auto players = ui->setup_players();
 
+    GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
+void runFiveByFiveGame() {
+    auto ui = make_shared<FiveByFiveConsoleUI>();
+    auto board = make_shared<FiveByFiveBoard>();
+    
+    auto players = ui->setup_players();
+    
     GameEngine<char> game(board, players, ui);
 
     game.run();
@@ -39,7 +51,8 @@ int main()
         cout << "3. Infinity Tic-Tac-Toe\n";
         cout << "4. Ultimate Tic-Tac-Toe\n";
         cout << "5. Memory Tic-Tac-Toe\n";
-        cout << "6. Exit\n";
+        cout << "6. Five-by-Five Tic-Tac-Toe\n";
+        cout << "7. Exit\n";
 
         cout << "\nEnter your choice: ";
         cin >> choice;
@@ -67,6 +80,10 @@ int main()
                 break;
 
             case 6:
+                runFiveByFiveGame();
+                break;
+
+            case 7:
                 cout << "Goodbye!\n";
                 break;
 
@@ -74,7 +91,7 @@ int main()
                 cout << "Invalid choice!\n";
         }
 
-    } while (choice != 6);
+    } while (choice != 7);
 
     return 0;
 }
