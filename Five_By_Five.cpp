@@ -37,17 +37,16 @@ int FiveByFiveBoard::count_sequences(char symbol) const{
             }
 
             // Try all four directions
-            for (int d = 0; d < 4; d++) {
+            for (int d = 0; d < 4; d++){
                 int x2 = i + dx[d];
                 int y2 = j + dy[d];
                 int x3 = i + 2 * dx[d];
                 int y3 = j + 2 * dy[d];
 
                 // Check whether the next two cells are inside the board
-                if (in_bounds(x2, y2) && in_bounds(x3, y3)) {
-
+                if (in_bounds(x2, y2) && in_bounds(x3, y3)){
                     // Check whether all three cells contain the same symbol
-                    if (board[x2][y2] == symbol && board[x3][y3] == symbol) 
+                    if(board[x2][y2] == symbol && board[x3][y3] == symbol) 
                         count++;
                 }
             }
@@ -71,7 +70,7 @@ bool FiveByFiveBoard::is_win(const Player<char>& player) const{
 
 
 bool FiveByFiveBoard::is_lose(const Player<char>& player) const{
-    if (n_moves != 24) {
+    if (n_moves != 24){
         return false;
     }
 
@@ -84,7 +83,7 @@ bool FiveByFiveBoard::is_lose(const Player<char>& player) const{
 
 
 bool FiveByFiveBoard::is_draw(const Player<char>& player) const{
-    if (n_moves != 24) {
+    if (n_moves != 24){
         return false;
     }
 
@@ -119,11 +118,11 @@ array<shared_ptr<Player<char>>, 2> FiveByFiveConsoleUI::setup_players(){
         player1 = make_shared<Player<char>>(name1, 'X', PlayerType::HUMAN);
     }
 
-    else if (type1 == PlayerType::RANDOM) {
+    else if (type1 == PlayerType::RANDOM){
         player1 = make_shared<RandomPlayer<char>>("Random Computer X", 'X');
     }
 
-    else if (type1 == PlayerType::AI) {
+    else if (type1 == PlayerType::AI){
         player1 =make_shared<FiveByFiveAI>("Smart AI X", 'X');
     }
 
@@ -137,11 +136,11 @@ array<shared_ptr<Player<char>>, 2> FiveByFiveConsoleUI::setup_players(){
         player2 = make_shared<Player<char>>(name2, 'O', PlayerType::HUMAN);
     }
 
-    else if (type2 == PlayerType::RANDOM) {
+    else if (type2 == PlayerType::RANDOM){
         player2 = make_shared<RandomPlayer<char>>("Random Computer O", 'O');
     }
 
-    else if (type2 == PlayerType::AI) {
+    else if (type2 == PlayerType::AI){
         player2 = make_shared<FiveByFiveAI>("Smart AI O", 'O');
     }
 
@@ -212,6 +211,7 @@ int FiveByFiveAI::evaluate_board(const FiveByFiveBoard& board) const{
                     if (cell == aiSymbol) {
                         aiCount++;
                     }
+
                     else if (cell == opponentSymbol) {
                         opponentCount++;
                     }
@@ -264,7 +264,7 @@ int FiveByFiveAI::minimax(FiveByFiveBoard board, int depth, bool maximizingPlaye
 
     // 3. Get all possible moves
     vector<Move<char>> moves = board.get_valid_moves(currentSymbol);
-    if (moves.empty()) {
+    if (moves.empty()){
         return evaluate_board(board);
     }
 
@@ -281,7 +281,7 @@ int FiveByFiveAI::minimax(FiveByFiveBoard board, int depth, bool maximizingPlaye
             alpha = max(alpha, bestScore);
 
             // Prune unnecessary branches
-            if (beta <= alpha) {
+            if (beta <= alpha){
                 break;
             }
         }
@@ -301,7 +301,7 @@ int FiveByFiveAI::minimax(FiveByFiveBoard board, int depth, bool maximizingPlaye
             beta = min(beta, bestScore);
 
             // Prune unnecessary branches
-            if (beta <= alpha) {
+            if (beta <= alpha){
                 break;
             }
         }
