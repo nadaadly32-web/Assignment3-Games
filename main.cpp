@@ -2,6 +2,7 @@
 #include "Obstacle_XO.h"
 #include "Ultimate_XO.h"
 #include "Five_By_Five.h"
+#include "Word_Game.h"
 #include <memory>
 #include <iostream>
 using namespace std;
@@ -28,7 +29,7 @@ void runUltimateGame(){
     game.run();
 }
 
-void runFiveByFiveGame() {
+void runFiveByFiveGame(){
     auto ui = make_shared<FiveByFiveConsoleUI>();
     auto board = make_shared<FiveByFiveBoard>();
     
@@ -38,6 +39,19 @@ void runFiveByFiveGame() {
 
     game.run();
 }
+
+void runWordGame() {
+
+    auto ui = make_shared<WordConsoleUI>();
+    auto board = make_shared<WordBoard>();
+
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
 
 int main()
 {
@@ -52,7 +66,8 @@ int main()
         cout << "4. Ultimate Tic-Tac-Toe\n";
         cout << "5. Memory Tic-Tac-Toe\n";
         cout << "6. Five-by-Five Tic-Tac-Toe\n";
-        cout << "7. Exit\n";
+        cout << "7. Word Tic-Tac-Toe\n";
+        cout << "8. Exit\n";
 
         cout << "\nEnter your choice: ";
         cin >> choice;
@@ -84,6 +99,10 @@ int main()
                 break;
 
             case 7:
+                runWordGame();
+                break;
+
+            case 8:
                 cout << "Goodbye!\n";
                 break;
 
@@ -91,7 +110,7 @@ int main()
                 cout << "Invalid choice!\n";
         }
 
-    } while (choice != 7);
+    } while (choice != 8);
 
     return 0;
 }
