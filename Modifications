@@ -63,6 +63,16 @@ void runMisere_game(){
 
     game.run();
 }
+void runDiamondGame() {
+    auto ui = make_shared<DiamondConsoleUI>();
+    auto board = make_shared<DiamondBoard>();
+
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
 
 int main()
 {
@@ -79,7 +89,8 @@ int main()
         cout << "6. Five-by-Five Tic-Tac-Toe\n";
         cout << "7. Word Tic-Tac-Toe\n";
         cout << "8. Misere Tic-Tac-Toe\n";
-        cout << "9. Exit\n";
+        cout << "9. Diamond Tic-Tac-Toe\n";
+        cout << "10. Exit\n";
 
         cout << "\nEnter your choice: ";
         cin >> choice;
@@ -117,8 +128,12 @@ int main()
             case 8:
                 runMisere_game();
                 break;
-
+        
             case 9:
+                runDiamondGame();
+                break;
+
+            case 10:
                 cout << "Goodbye!\n";
                 break;
 
