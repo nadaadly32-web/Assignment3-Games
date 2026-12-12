@@ -12,7 +12,8 @@ private:
     static constexpr char BLANK = ' ';
     // A container to hold unique words from the dictionary file
     //Searching in an unordered_set takes O(1) average time
-    unordered_set<string> dictionary;
+    static unordered_set<string> dictionary;
+    static unordered_set<string> patterns;
     bool is_word(char a, char b, char c) const;
     bool can_form_word(char a, char b, char c) const;
 
