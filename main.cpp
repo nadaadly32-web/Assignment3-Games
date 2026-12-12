@@ -3,6 +3,7 @@
 #include "Ultimate_XO.h"
 #include "Five_By_Five.h"
 #include "Word_Game.h"
+#include "Misere.h"
 #include <memory>
 #include <iostream>
 using namespace std;
@@ -52,6 +53,16 @@ void runWordGame() {
     game.run();
 }
 
+void runMisereGame(){
+    auto ui = make_shared<MisereConsoleUI>();
+    auto board = make_shared<MisereBoard>();
+
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
 
 int main()
 {
@@ -67,7 +78,8 @@ int main()
         cout << "5. Memory Tic-Tac-Toe\n";
         cout << "6. Five-by-Five Tic-Tac-Toe\n";
         cout << "7. Word Tic-Tac-Toe\n";
-        cout << "8. Exit\n";
+        cout << "8. Misere Tic-Tac-Toe\n";
+        cout << "9. Exit\n";
 
         cout << "\nEnter your choice: ";
         cin >> choice;
@@ -103,6 +115,10 @@ int main()
                 break;
 
             case 8:
+                runMisereGame();
+                break;
+
+            case 9:
                 cout << "Goodbye!\n";
                 break;
 
@@ -110,7 +126,7 @@ int main()
                 cout << "Invalid choice!\n";
         }
 
-    } while (choice != 8);
+    } while (choice != 9);
 
     return 0;
 }
