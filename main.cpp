@@ -53,7 +53,7 @@ void runWordGame() {
     game.run();
 }
 
-void runMisereGame(){
+void runMisere_game(){
     auto ui = make_shared<MisereConsoleUI>();
     auto board = make_shared<MisereBoard>();
 
@@ -115,7 +115,7 @@ int main()
                 break;
 
             case 8:
-                runMisereGame();
+                runMisere_game();
                 break;
 
             case 9:
