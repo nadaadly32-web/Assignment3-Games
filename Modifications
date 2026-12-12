@@ -141,7 +141,7 @@ int main()
                 cout << "Invalid choice!\n";
         }
 
-    } while (choice != 9);
+    } while (choice != 10);
 
     return 0;
 }
