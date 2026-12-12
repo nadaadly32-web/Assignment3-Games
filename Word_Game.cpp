@@ -5,13 +5,37 @@
 #include <cctype>
 #include <limits>
 
+//These definitions allocate the shared static variables for the WordBoard class.
+//They are defined outside the class to ensure that there is only one instance of each variable shared across all instances of the class. 
+unordered_set<string> WordBoard::dictionary;
+unordered_set<string> WordBoard::patterns;
+
 // ==================== WordBoard ====================
 
-WordBoard::WordBoard(): Board<char>(3, 3, BLANK){
+WordBoard::WordBoard() : Board<char>(3, 3, BLANK){
+    // Load the dictionary and generate patterns only once
+    if (!dictionary.empty()) {
+        return;
+    }
     ifstream file("dic.txt");
     string word;
-    while (file >> word) {
+    while (file >> word){
+        // Ignore words that are not exactly 3 letters
+        if (word.length() != 3){
+            continue;
+        }
         dictionary.insert(word);
+
+        // Generate all 8 possible patterns
+        for (int mask = 0; mask < 8; mask++){
+            string pattern = word;
+            for (int i = 0; i < 3; i++){
+                if (mask & (1 << i)){
+                    pattern[i] = BLANK;
+                }
+            }
+            patterns.insert(pattern);
+        }
     }
     file.close();
 }
@@ -55,12 +79,11 @@ bool WordBoard::is_word(char a, char b, char c) const {
 
 // Returns true if the three cells can form a dictionary word with the current letters and blanks
 bool WordBoard::can_form_word(char a, char b, char c) const{
-    for (const string& word : dictionary) {
-        if ((a == BLANK || a == word[0]) && (b == BLANK || b == word[1]) && (c == BLANK || c == word[2])){
-            return true;
-        }
-    }
-    return false;
+    string pattern;
+    pattern += a;
+    pattern += b;
+    pattern += c;
+    return patterns.count(pattern) > 0;
 }
 
 //counts how many of them could still become valid dictionary words.
@@ -232,6 +255,7 @@ optional<Move<char>> WordConsoleUI::get_human_move(const Player<char>& player){
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "Invalid input. Please enter a letter (A-Z): ";
     }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     letter = toupper(static_cast<unsigned char>(letter));
     return Move<char>(row, col, letter);
 }
