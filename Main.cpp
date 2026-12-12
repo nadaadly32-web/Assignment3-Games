@@ -4,8 +4,10 @@
 #include "Five_By_Five.h"
 #include "Word_Game.h"
 #include "Misere.h"
+#include "Diamond_Game.h"
 #include <memory>
 #include <iostream>
+
 using namespace std;
 using namespace bgf;
 
