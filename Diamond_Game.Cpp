@@ -1,9 +1,13 @@
+
 #include "Diamond_Game.h"
 
 #include <algorithm>
 #include <iostream>
 #include <limits>
 #include <utility>
+#include <cstdlib>
+
+using namespace std;
 
 
 // ==================== DiamondBoard ====================
@@ -14,6 +18,7 @@ DiamondBoard::DiamondBoard()
 
 
 bool DiamondBoard::is_valid_cell(int x, int y) const {
+
     if (x < 0 || x >= 9 || y < 0 || y >= 9) {
         return false;
     }
@@ -30,6 +35,7 @@ bool DiamondBoard::is_valid_cell(int x, int y) const {
 
 
 bool DiamondBoard::update_board(const Move<char>& move) {
+
     int x = move.get_x();
     int y = move.get_y();
     char sym = move.get_symbol();
@@ -46,6 +52,7 @@ bool DiamondBoard::update_board(const Move<char>& move) {
 
 
 bool DiamondBoard::undo_move(const Move<char>& move) {
+
     int x = move.get_x();
     int y = move.get_y();
 
@@ -61,14 +68,17 @@ bool DiamondBoard::undo_move(const Move<char>& move) {
 
 
 bool DiamondBoard::is_win(const Player<char>& player) const {
+
     char symbol = player.get_symbol();
 
-    const int dx[] = {0, 1, 1, 1};
-    const int dy[] = {1, 0, 1, -1};
+    // Directions in the 9x9 diamond representation
+    const int dx[] = {0, 1, 1, 2};
+    const int dy[] = {2, 1, -1, 0};
 
     vector<pair<int, vector<pair<int, int>>>> lines;
 
     for (int length : {3, 4}) {
+
         for (int x = 0; x < 9; ++x) {
             for (int y = 0; y < 9; ++y) {
                 for (int d = 0; d < 4; ++d) {
@@ -77,11 +87,13 @@ bool DiamondBoard::is_win(const Player<char>& player) const {
                     bool complete = true;
 
                     for (int k = 0; k < length; ++k) {
+
                         int nx = x + k * dx[d];
                         int ny = y + k * dy[d];
 
                         if (!is_valid_cell(nx, ny) ||
                             board[nx][ny] != symbol) {
+
                             complete = false;
                             break;
                         }
@@ -98,11 +110,13 @@ bool DiamondBoard::is_win(const Player<char>& player) const {
     }
 
     for (const auto& line3 : lines) {
+
         if (line3.second.size() != 3) {
             continue;
         }
 
         for (const auto& line4 : lines) {
+
             if (line4.second.size() != 4) {
                 continue;
             }
@@ -115,6 +129,7 @@ bool DiamondBoard::is_win(const Player<char>& player) const {
 
             for (const auto& cell3 : line3.second) {
                 for (const auto& cell4 : line4.second) {
+
                     if (cell3 == cell4) {
                         ++common;
                     }
@@ -132,6 +147,7 @@ bool DiamondBoard::is_win(const Player<char>& player) const {
 
 
 bool DiamondBoard::is_draw(const Player<char>& player) const {
+
     if (is_win(player)) {
         return false;
     }
@@ -141,17 +157,20 @@ bool DiamondBoard::is_draw(const Player<char>& player) const {
 
 
 unique_ptr<Board<char>> DiamondBoard::clone() const {
+
     return make_unique<DiamondBoard>(*this);
 }
 
 
 vector<Move<char>> DiamondBoard::get_valid_moves(char symbol) const {
+
     vector<Move<char>> moves;
 
     moves.reserve(25 - n_moves);
 
     for (int x = 0; x < 9; ++x) {
         for (int y = 0; y < 9; ++y) {
+
             if (is_valid_cell(x, y) && board[x][y] == BLANK) {
                 moves.emplace_back(x, y, symbol);
             }
@@ -167,6 +186,7 @@ vector<Move<char>> DiamondBoard::get_valid_moves(char symbol) const {
 namespace {
 
 bool diamond_cell_valid(int x, int y) {
+
     if (x < 0 || x >= 9 || y < 0 || y >= 9) {
         return false;
     }
@@ -187,8 +207,9 @@ int evaluate_diamond_board(
     char ai_symbol,
     char opponent
 ) {
-    const int dx[] = {0, 1, 1, 1};
-    const int dy[] = {1, 0, 1, -1};
+
+    const int dx[] = {0, 1, 1, 2};
+    const int dy[] = {2, 1, -1, 0};
 
     const int weights3[] = {0, 1, 6, 30};
     const int weights4[] = {0, 1, 5, 20, 60};
@@ -196,6 +217,7 @@ int evaluate_diamond_board(
     int score = 0;
 
     for (int length : {3, 4}) {
+
         for (int x = 0; x < 9; ++x) {
             for (int y = 0; y < 9; ++y) {
                 for (int d = 0; d < 4; ++d) {
@@ -205,6 +227,7 @@ int evaluate_diamond_board(
                     bool valid = true;
 
                     for (int k = 0; k < length; ++k) {
+
                         int nx = x + k * dx[d];
                         int ny = y + k * dy[d];
 
@@ -228,11 +251,13 @@ int evaluate_diamond_board(
                     }
 
                     if (ai_count > 0) {
+
                         score += (length == 3)
                             ? weights3[ai_count]
                             : weights4[ai_count];
                     }
                     else if (opponent_count > 0) {
+
                         score -= (length == 3)
                             ? weights3[opponent_count]
                             : weights4[opponent_count];
@@ -250,12 +275,16 @@ int evaluate_diamond_board(
 
 // ==================== DiamondMinimaxPlayer ====================
 
-DiamondMinimaxPlayer::DiamondMinimaxPlayer(string name, char symbol)
+DiamondMinimaxPlayer::DiamondMinimaxPlayer(
+    string name,
+    char symbol
+)
     : Player<char>(move(name), symbol, PlayerType::AI) {
 }
 
 
 char DiamondMinimaxPlayer::opponent_symbol() const {
+
     return (this->symbol == 'X') ? 'O' : 'X';
 }
 
@@ -293,6 +322,7 @@ int DiamondMinimaxPlayer::minimax(
     const int MAX_DEPTH = 3;
 
     if (depth >= MAX_DEPTH) {
+
         return evaluate_diamond_board(
             sim_board,
             this->symbol,
@@ -301,6 +331,7 @@ int DiamondMinimaxPlayer::minimax(
     }
 
     if (is_maximizing) {
+
         int best_score = numeric_limits<int>::min();
 
         for (const auto& move : sim_board.get_valid_moves(this->symbol)) {
@@ -323,6 +354,7 @@ int DiamondMinimaxPlayer::minimax(
         return best_score;
     }
     else {
+
         int best_score = numeric_limits<int>::max();
 
         for (const auto& move : sim_board.get_valid_moves(opponent_symbol())) {
@@ -402,6 +434,35 @@ DiamondConsoleUI::DiamondConsoleUI()
 }
 
 
+void DiamondConsoleUI::display_board_matrix(
+    const vector<vector<char>>& matrix
+) const {
+
+    cout << "\n";
+
+    for (int x = 0; x < 9; ++x) {
+
+        int spaces = abs(4 - x) * 4;
+
+        cout << string(spaces, ' ');
+        cout << x << " | ";
+
+        for (int y = 0; y < 9; ++y) {
+
+            if (diamond_cell_valid(x, y)) {
+
+                cout << "[" << matrix[x][y] << "]";
+                cout << "(" << y << ") ";
+            }
+        }
+
+        cout << "\n";
+    }
+
+    cout << endl;
+}
+
+
 array<shared_ptr<Player<char>>, 2>
 DiamondConsoleUI::setup_players() {
 
@@ -450,7 +511,11 @@ DiamondConsoleUI::get_human_move(const Player<char>& player) {
     while (!(cin >> x >> y) || !diamond_cell_valid(x, y)) {
 
         cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        cin.ignore(
+            numeric_limits<streamsize>::max(),
+            '\n'
+        );
 
         cout << "Invalid coordinates. Enter valid Diamond coordinates: ";
     }
