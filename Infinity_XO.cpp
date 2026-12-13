@@ -33,6 +33,69 @@ bool InfinityBoard::update_board(const Move<char>& move){
     }
     return true;
 }
+// ==================== Check Win ====================
+
+bool InfinityBoard::is_win(const Player<char>& player) const {
+    char sym = toupper(player.get_symbol());
+
+    // Check rows
+    for (int i = 0; i < 3; i++) {
+        if (board[i][0] == sym &&
+            board[i][1] == sym &&
+            board[i][2] == sym) {
+            return true;
+        }
+    }
+
+    // Check columns
+    for (int j = 0; j < 3; j++) {
+        if (board[0][j] == sym &&
+            board[1][j] == sym &&
+            board[2][j] == sym) {
+            return true;
+        }
+    }
+
+    // Check main diagonal
+    if (board[0][0] == sym &&
+        board[1][1] == sym &&
+        board[2][2] == sym) {
+        return true;
+    }
+
+    // Check secondary diagonal
+    if (board[0][2] == sym &&
+        board[1][1] == sym &&
+        board[2][0] == sym) {
+        return true;
+    }
+
+    return false;
+}
+
+// ==================== Check Draw ====================
+
+bool InfinityBoard::is_draw(const Player<char>& player) const {
+    return false;
+}
+
+// ==================== Get Valid Moves ====================
+
+vector<Move<char>> InfinityBoard::get_valid_moves(char symbol) const {
+    vector<Move<char>> moves;
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+
+            // Check if the cell is empty
+            if (board[i][j] == BLANK) {
+                moves.push_back(Move<char>(i, j, symbol));
+            }
+        }
+    }
+
+    return moves;
+}
 
 // ==================== InfinityUI ====================
 
