@@ -91,7 +91,7 @@ void runFourByFourGame() {
 }
 
 void runPyramidGame() {
-    auto ui = make_shared<PyramidConsoleUI>();
+    auto ui = make_shared<PyramidUI>();
     auto board = make_shared<PyramidBoard>();
     auto players = ui->setup_players();
 
