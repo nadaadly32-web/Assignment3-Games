@@ -4,6 +4,9 @@
 #include "SUS_game.h"
 #include "FourInRow_game.h"
 #include "Five_By_Five.h"
+#include "FourByFour_Game.h"
+#include "Pyramid_Game.h"
+#include "Infinity_XO.h"
 #include "Word_Game.h"
 #include "Misere.h"
 #include "Diamond_Game.h"
@@ -17,6 +20,15 @@ void runObstaclesGame(){
     auto ui = make_shared<ObstaclesUI>();
     auto board = make_shared<ObstacleBoard>();
 
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+void runInfinityGame() {
+    auto ui = make_shared<InfinityConsoleUI>();
+    auto board = make_shared<InfinityBoard>();
     auto players = ui->setup_players();
 
     GameEngine<char> game(board, players, ui);
@@ -68,10 +80,19 @@ void runFiveByFiveGame(){
     game.run();
 }
 
-void runWordGame() {
-    auto ui = make_shared<WordConsoleUI>();
-    auto board = make_shared<WordBoard>();
+void runFourByFourGame() {
+    auto ui = make_shared<FourByFourConsoleUI>();
+    auto board = make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
 
+    GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
+void runPyramidGame() {
+    auto ui = make_shared<PyramidConsoleUI>();
+    auto board = make_shared<PyramidBoard>();
     auto players = ui->setup_players();
 
     GameEngine<char> game(board, players, ui);
@@ -89,6 +110,7 @@ void runMisere_game(){
 
     game.run();
 }
+
 void runDiamondGame() {
     auto ui = make_shared<DiamondConsoleUI>();
     auto board = make_shared<DiamondBoard>();
@@ -128,7 +150,7 @@ int main(){
                 break;
 
             case 2:
-                cout << "Infinity Tic-Tac-Toe is not implemented yet.\n";
+                runInfinityGame();
                 break;
 
             case 3:
@@ -160,11 +182,11 @@ int main(){
                 break;
 
             case 10:
-                cout << "not implemented yet";
+                runFourByFourGame();
                 break;
 
             case 11:
-                cout << "not implemented yet";
+                runPyramidGame();
                 break;
 
             case 12:
@@ -175,7 +197,7 @@ int main(){
                 cout << "Invalid choice!\n";
         }
 
-    } while (choice != 9);
+    } while (choice != 12);
 
     return 0;
 }
