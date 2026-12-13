@@ -1,6 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "Obstacle_XO.h"
 #include "Ultimate_XO.h"
+#include "SUS_game.h"
 #include "Five_By_Five.h"
 #include "Word_Game.h"
 #include "Misere.h"
@@ -25,6 +26,17 @@ void runObstaclesGame(){
 void runUltimateGame(){
     auto ui = make_shared<UltimateConsoleUI>();
     auto board = make_shared<UltimateBoard>();
+
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
+void runSUSGame(){
+    auto ui = make_shared<SUSConsoleUI>();
+    auto board = make_shared<SUSBoard>();
 
     auto players = ui->setup_players();
 
@@ -112,7 +124,7 @@ int main()
                 break;
 
             case 4:
-                cout << "Memory Tic-Tac-Toe is not implemented yet.\n";
+                runSUSGame();
                 break;
 
             case 5:
