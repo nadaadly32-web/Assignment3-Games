@@ -4,17 +4,32 @@
 #include <array>
 #include <memory>
 #include <optional>
+#include <utility>
+#include <deque>
 
-using namespace std;
-using namespace bgf;
+// ==================== InfinityBoard ====================
 
-class InfinityUI : public ConsoleUI<char> {
+class InfinityBoard : public bgf::Board<char> {
+private:
+    static constexpr char BLANK = '.';
+    static constexpr int MAX_MARKS = 6;           // 3 per player
+    std::deque<std::pair<int, int>> history;  // front = oldest mark
+
+public:
+    InfinityBoard();
+    bool update_board(const bgf::Move<char>& move) override;
+};
+
+
+// ==================== InfinityUI ====================
+
+class InfinityUI : public bgf::ConsoleUI<char> {
 public:
     InfinityUI();
 
-    array<shared_ptr<Player<char>>, 2>
+    std::array<std::shared_ptr<bgf::Player<char>>, 2>
         setup_players() override;
 
-    optional<Move<char>>
-        get_human_move(const Player<char>& player) override;
+    std::optional<bgf::Move<char>>
+        get_human_move(const bgf::Player<char>& player) override;
 };
