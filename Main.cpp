@@ -2,6 +2,7 @@
 #include "Obstacle_XO.h"
 #include "Ultimate_XO.h"
 #include "SUS_game.h"
+#include "FourInRow_game.h"
 #include "Five_By_Five.h"
 #include "Word_Game.h"
 #include "Misere.h"
@@ -45,6 +46,17 @@ void runSUSGame(){
     game.run();
 }
 
+void runFourInRowGame(){
+    auto ui = make_shared<FourInRowConsoleUI>();
+    auto board = make_shared<FourInRowBoard>();
+
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
 void runFiveByFiveGame(){
     auto ui = make_shared<FiveByFiveConsoleUI>();
     auto board = make_shared<FiveByFiveBoard>();
@@ -57,7 +69,6 @@ void runFiveByFiveGame(){
 }
 
 void runWordGame() {
-
     auto ui = make_shared<WordConsoleUI>();
     auto board = make_shared<WordBoard>();
 
@@ -89,22 +100,23 @@ void runDiamondGame() {
     game.run();
 }
 
-int main()
-{
+int main(){
     int choice;
 
-    do
-    {
-        cout << "\n========== BOARD GAMES ==========\n";
-        cout << "1. Obstacles Tic-Tac-Toe\n";
-        cout << "2. Infinity Tic-Tac-Toe\n";
-        cout << "3. Ultimate Tic-Tac-Toe\n";
-        cout << "4. SUS Tic-Tac-Toe\n";
-        cout << "5. Five-by-Five Tic-Tac-Toe\n";
-        cout << "6. Word Tic-Tac-Toe\n";
-        cout << "7. Misere Tic-Tac-Toe\n";
-        cout << "8. Diamond Tic-Tac-Toe\n";
-        cout << "9. Exit\n";
+    do{
+        cout << "\n========== BOARD GAMES ==========\n\n";
+        cout << "1.  Obstacles Tic-Tac-Toe\n";
+        cout << "2.  Infinity Tic-Tac-Toe\n";
+        cout << "3.  Ultimate Tic-Tac-Toe\n";
+        cout << "4.  SUS\n";
+        cout << "5.  Four-In-A-Row\n";
+        cout << "6.  Five-by-Five Tic-Tac-Toe\n";
+        cout << "7.  Word Tic-Tac-Toe\n";
+        cout << "8.  Misere Tic-Tac-Toe\n";
+        cout << "9.  Diamond Tic-Tac-Toe\n";
+        cout << "10. Four-by-Four Tic-Tac-Toe\n";
+        cout << "11. Pyramid Tic-Tac-Toe\n";
+        cout << "12. Exit" << endl;
 
         cout << "\nEnter your choice: ";
         cin >> choice;
@@ -128,22 +140,34 @@ int main()
                 break;
 
             case 5:
-                runFiveByFiveGame();
+                runFourInRowGame();
                 break;
 
             case 6:
-                runWordGame();
+                runFiveByFiveGame();
                 break;
 
             case 7:
+                runWordGame();
+                break;
+
+            case 8:
                 runMisere_game();
                 break;
             
-            case 8:
+            case 9:
                runDiamondGame() ;
                 break;
 
-            case 9:
+            case 10:
+                cout << "not implemented yet";
+                break;
+
+            case 11:
+                cout << "not implemented yet";
+                break;
+
+            case 12:
                 cout << "Goodbye!\n";
                 break;
 
