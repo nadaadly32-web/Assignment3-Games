@@ -2,10 +2,7 @@
 #include "Obstacle_XO.h"
 #include "Ultimate_XO.h"
 #include "SUS_game.h"
-<<<<<<< HEAD
 #include "FourInRow_game.h"
-=======
->>>>>>> 8dee9e7 (SUS game main)
 #include "Five_By_Five.h"
 #include "Word_Game.h"
 #include "Misere.h"
@@ -49,7 +46,6 @@ void runSUSGame(){
     game.run();
 }
 
-<<<<<<< HEAD
 void runFourInRowGame(){
     auto ui = make_shared<FourInRowConsoleUI>();
     auto board = make_shared<FourInRowBoard>();
@@ -61,8 +57,6 @@ void runFourInRowGame(){
     game.run();
 }
 
-=======
->>>>>>> 8dee9e7 (SUS game main)
 void runFiveByFiveGame(){
     auto ui = make_shared<FiveByFiveConsoleUI>();
     auto board = make_shared<FiveByFiveBoard>();
@@ -162,7 +156,7 @@ int main(){
                 break;
             
             case 9:
-                runDiamondGame() ;
+               runDiamondGame() ;
                 break;
 
             case 10:
@@ -181,7 +175,7 @@ int main(){
                 cout << "Invalid choice!\n";
         }
 
-    } while (choice != 12);
+    } while (choice != 9);
 
     return 0;
 }
