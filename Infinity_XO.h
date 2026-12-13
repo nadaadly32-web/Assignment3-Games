@@ -23,13 +23,11 @@ public:
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 };
 
-#endif
+// ==================== InfinityConsoleUI ====================
 
-// ==================== InfinityUI ====================
-
-class InfinityUI : public bgf::ConsoleUI<char> {
+class InfinityConsoleUI : public bgf::ConsoleUI<char> {
 public:
-    InfinityUI();
+    InfinityConsoleUI();
 
     std::array<std::shared_ptr<bgf::Player<char>>, 2>
         setup_players() override;

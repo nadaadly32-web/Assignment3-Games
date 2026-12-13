@@ -97,12 +97,12 @@ vector<Move<char>> InfinityBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
-// ==================== InfinityUI ====================
+// ==================== InfinityConsoleUI ====================
 
-InfinityUI::InfinityUI() : ConsoleUI<char>(3) {}
+InfinityConsoleUI::InfinityConsoleUI() : ConsoleUI<char>(3) {}
 
 array<shared_ptr<Player<char>>, 2>
-InfinityUI::setup_players() {
+InfinityConsoleUI::setup_players() {
 
     auto create_player = [this](
         const string& label,
