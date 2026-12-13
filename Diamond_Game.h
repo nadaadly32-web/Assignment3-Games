@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include "BoardGame_Framework.h"
@@ -31,7 +32,7 @@ public:
 
     unique_ptr<Board<char>> clone() const override;
 
-    vector<Move<char>> get_valid_moves(char symbol) const override;
+    vector<Move<char>> get_valid_moves(char symbol) const;
 
     bool is_valid_cell(int x, int y) const;
 };
@@ -61,6 +62,10 @@ public:
 class DiamondConsoleUI : public ConsoleUI<char> {
 public:
     DiamondConsoleUI();
+
+    void display_board_matrix(
+        const vector<vector<char>>& matrix
+    ) const override;
 
     array<shared_ptr<Player<char>>, 2>
         setup_players() override;
