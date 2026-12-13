@@ -1,18 +1,42 @@
 #include "Infinity_XO.h"
 #include <iostream>
 #include <limits>
+#include<cctype>
+#include <algorithm>
 
 using namespace std;
 using namespace bgf;
 
+// ==================== InfinityBoard ====================
 
-// ==================== Constructor ====================
+InfinityBoard::InfinityBoard() : Board<char>(3, 3, BLANK) {}
 
-InfinityUI::InfinityUI() : ConsoleUI<char>(3) {
+bool InfinityBoard::update_board(const Move<char>& move){
+    int x = move.get_x();   // row
+    int y = move.get_y();   // column
+    char sym = toupper(move.get_symbol());
+    // Reject moves outside the board or on a taken cell
+    if (!in_bounds(x, y) || board[x][y] != BLANK) {
+        return false;
+    }
 
+    // Place the new mark and remember its position
+    board[x][y] = sym;
+    history.push_back({x, y});
+    n_moves++;
+
+    // From the 7th move on, the oldest mark disappears
+    if (history.size() > MAX_MARKS){
+        pair<int, int> oldest = history.front();
+        history.pop_front();
+        board[oldest.first][oldest.second] = BLANK;
+    }
+    return true;
 }
 
-// ==================== Setup Players ====================
+// ==================== InfinityUI ====================
+
+InfinityUI::InfinityUI() : ConsoleUI<char>(3) {}
 
 array<shared_ptr<Player<char>>, 2>
 InfinityUI::setup_players() {
@@ -45,9 +69,6 @@ InfinityUI::setup_players() {
         create_player("Player O", 'O')
     };
 }
-
-
-// ==================== Get Human Move ====================
 
 optional<Move<char>> InfinityUI::get_human_move(const Player<char>& player) {
     int row, col;
