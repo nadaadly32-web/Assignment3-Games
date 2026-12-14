@@ -100,7 +100,7 @@ vector<Move<char>> InfinityBoard::get_valid_moves(char symbol) const {
 // ==================== InfinityConsoleUI ====================
 
 InfinityConsoleUI::InfinityConsoleUI() : ConsoleUI<char>(3) {}
-
+//=======================setup the two players ===========================
 array<shared_ptr<Player<char>>, 2>
 InfinityConsoleUI::setup_players() {
 
@@ -132,7 +132,7 @@ InfinityConsoleUI::setup_players() {
         create_player("Player O", 'O')
     };
 }
-
+// ==================================get human move ===============================================
 optional<Move<char>> InfinityUI::get_human_move(const Player<char>& player) {
     int row, col;
     cout << player.get_name() << " (" << player.get_symbol()
