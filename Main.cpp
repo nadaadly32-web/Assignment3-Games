@@ -80,21 +80,11 @@ void runFiveByFiveGame(){
     game.run();
 }
 
-void runFourByFourGame() {
-    auto ui = make_shared<FourByFourConsoleUI>();
-    auto board = make_shared<FourByFourBoard>();
+void runWordGame(){
+    auto ui = make_shared<WordConsoleUI>();
+    auto board = make_shared<WordBoard>();
     auto players = ui->setup_players();
-
-    GameEngine<char> game(board, players, ui);
-
-    game.run();
-}
-
-void runPyramidGame() {
-    auto ui = make_shared<PyramidUI>();
-    auto board = make_shared<PyramidBoard>();
-    auto players = ui->setup_players();
-
+    
     GameEngine<char> game(board, players, ui);
 
     game.run();
@@ -115,6 +105,26 @@ void runDiamondGame() {
     auto ui = make_shared<DiamondConsoleUI>();
     auto board = make_shared<DiamondBoard>();
 
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
+void runFourByFourGame() {
+    auto ui = make_shared<FourByFourConsoleUI>();
+    auto board = make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+
+    game.run();
+}
+
+void runPyramidGame() {
+    auto ui = make_shared<PyramidUI>();
+    auto board = make_shared<PyramidBoard>();
     auto players = ui->setup_players();
 
     GameEngine<char> game(board, players, ui);
