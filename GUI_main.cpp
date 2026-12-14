@@ -16,6 +16,7 @@
 #include "Word_Game.h"
 #include "Misere.h"
 #include "Diamond_Game.h"
+// using name space std /bfg
 
 // ==================== Games and colors ====================
 const wchar_t* GAMES[11] = {
@@ -62,7 +63,7 @@ const int ID_MENU = 100, ID_BACK = 200, ID_RESTART = 201, ID_TYPE = 300, ID_NAME
 
 struct Box {                 // one thing on a 520 x 640 screen
     int x, y, w, h;
-    std::wstring text;
+    std :: wstring text;
     int id = 0;              // 0 = cannot be clicked
     COLORREF color = C_NONE;   // C_NONE = only text
     int font = 20;
