@@ -21,14 +21,16 @@ Built with creativity and Object-Oriented Programming principles, this project e
 ---
 
 ## 📑 Table of Contents
+<div align="center">
 
 | 🎮 Overview & Design | 🚀 Development & Team |
-|:---|:---|
-| [✨ Project Highlights](#project-highlights) | [🚀 Getting Started](#getting-started) |
-| [🕹️ The Games](#the-games) | [📁 Project Structure](#project-structure) |
-| [🏗️ Project Architecture](#project-architecture) | [🧠 OOP Principles](#oop-principles) |
-| [🖥️ User Interfaces](#user-interfaces) | [👥 Meet the Team](#meet-the-team) |
-| [🛠️ Technologies Used](#technologies-used) | [🎯 What We Learned](#what-we-learned) |
+|:---:|:---:|
+| [✨ Project Highlights](#-project-highlights) | [🚀 Getting Started](#-getting-started) |
+| [🕹️ The Games](#-the-games) | [📁 Project Structure](#-project-structure) |
+| [🏗️ Project Architecture](#-project-architecture) | [🧠 OOP Principles](#-object-oriented-programming-principles) |
+| [🖥️ User Interfaces](#-user-interfaces) | [👥 Meet the Team](#-meet-the-team) |
+| [🛠️ Technologies Used](#-technologies-used) | [🎯 What We Learned](#-what-we-learned) |
+</div>
 
 ---
 
@@ -102,14 +104,15 @@ This approach allows us to introduce completely different gameplay experiences w
 
 ### 🤖 3. Artificial Intelligence
 
-To make the experience more challenging, selected games include intelligent computer opponents.
+To make the experience more challenging, selected games include intelligent computer opponents using different decision-making strategies.
 
-Our AI implementations use strategic algorithms such as:
+Our AI implementations include:
 
 - **Minimax:** Evaluates possible future moves to select strategic decisions.
-- **Alpha-Beta Pruning:** Optimizes game-tree searching by eliminating branches that cannot influence the final decision.
+- **Alpha-Beta Pruning:** Optimizes Minimax game-tree searching by eliminating branches that cannot influence the final decision.
+- **Greedy with One-Ply Lookahead:** Evaluates the immediate outcomes of available moves and selects the move that appears most beneficial based on the current game state.
 
-These algorithms demonstrate how artificial intelligence can be integrated into the shared game architecture.
+These algorithms demonstrate different approaches to decision-making and show how artificial intelligence can be integrated into the shared game architecture.
 
 ### 🔄 4. How Everything Works Together
 
