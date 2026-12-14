@@ -398,7 +398,6 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     InvalidateRect(hwnd, nullptr, FALSE);
     return 0;
 }
-
 // ==================== Main ====================
 int WINAPI WinMain(HINSTANCE app, HINSTANCE, LPSTR, int show) {
     SetProcessDPIAware();
