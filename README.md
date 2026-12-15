@@ -255,7 +255,7 @@ cd Assignment3-Games
 Using MinGW g++:
 
 ```bash
-g++ -std=c++17 Main.cpp Obstacle_XO.cpp Infinity_XO.cpp Ultimate_XO.cpp SUS_game.cpp FourInRow_game.cpp Five_By_Five.cpp Word_Game.cpp Misere.cpp Diamond_Game.Cpp FourByFour_Game.cpp Pyramid_Game.cpp -o BoardGames.exe
+g++ -std=c++17 *.cpp -o BoardGames.exe
 ```
 
 ### 4. Run the Application
@@ -269,7 +269,7 @@ g++ -std=c++17 Main.cpp Obstacle_XO.cpp Infinity_XO.cpp Ultimate_XO.cpp SUS_game
 The graphical application uses the Windows API and requires the Windows system libraries.
 
 ```bash
-g++ -std=c++17 GUI_main.cpp Obstacle_XO.cpp Infinity_XO.cpp Ultimate_XO.cpp SUS_game.cpp FourInRow_game.cpp Five_By_Five.cpp Word_Game.cpp Misere.cpp Diamond_Game.Cpp FourByFour_Game.cpp Pyramid_Game.cpp -lgdi32 -luser32 -o BoardGamesGUI.exe
+g++ -std=c++17 *.cpp -o BoardGamesGUI.exe -mwindows
 ```
 
 Run it using:
