@@ -56,6 +56,9 @@ private:
         int& col
     );
 
+    std::shared_ptr<bgf::Player<char>>
+        create_player(const std::string& label, char symbol);
+
 public:
     FourByFourConsoleUI();
 
