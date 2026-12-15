@@ -33,7 +33,6 @@ bool InfinityBoard::update_board(const Move<char>& move){
     }
     return true;
 }
-// ==================== Check Win ====================
 
 bool InfinityBoard::is_win(const Player<char>& player) const {
     char sym = toupper(player.get_symbol());
@@ -73,13 +72,9 @@ bool InfinityBoard::is_win(const Player<char>& player) const {
     return false;
 }
 
-// ==================== Check Draw ====================
-
 bool InfinityBoard::is_draw(const Player<char>& player) const {
     return false;
 }
-
-// ==================== Get Valid Moves ====================
 
 vector<Move<char>> InfinityBoard::get_valid_moves(char symbol) const {
     vector<Move<char>> moves;
@@ -100,7 +95,7 @@ vector<Move<char>> InfinityBoard::get_valid_moves(char symbol) const {
 // ==================== InfinityConsoleUI ====================
 
 InfinityConsoleUI::InfinityConsoleUI() : ConsoleUI<char>(3) {}
-//=======================setup the two players ===========================
+
 array<shared_ptr<Player<char>>, 2>
 InfinityConsoleUI::setup_players() {
 
@@ -132,8 +127,8 @@ InfinityConsoleUI::setup_players() {
         create_player("Player O", 'O')
     };
 }
-// ==================================get human move ===============================================
-optional<Move<char>> InfinityUI::get_human_move(const Player<char>& player) {
+
+optional<Move<char>> InfinityConsoleUI::get_human_move(const Player<char>& player) {
     int row, col;
     cout << player.get_name() << " (" << player.get_symbol()
               << "), enter row and column: ";
