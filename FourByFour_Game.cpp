@@ -8,7 +8,6 @@
 // ==================== FourByFourBoard ====================
 
 FourByFourBoard::FourByFourBoard() : bgf::Board<char>(4, 4, BLANK) {
-    // Initial positions according to the assignment
     const char top[]    = { 'O', 'X', 'O', 'X' };
     const char bottom[] = { 'X', 'O', 'X', 'O' };
     for (int c = 0; c < 4; ++c) {
@@ -25,12 +24,10 @@ bool FourByFourBoard::update_board(const bgf::Move<char>& move) {
     int fromX = move.get_from_x().value(), fromY = move.get_from_y().value();
     char symbol = move.get_symbol();
 
-    // Both positions inside the board, source owns the token, destination empty
     if (!in_bounds(fromX, fromY) || !in_bounds(toX, toY) ||
         board[fromX][fromY] != symbol || board[toX][toY] != BLANK)
         return false;
 
-    // Horizontal or vertical adjacency only
     if (std::abs(toX - fromX) + std::abs(toY - fromY) != 1) return false;
 
     board[fromX][fromY] = BLANK;
@@ -59,7 +56,6 @@ bool FourByFourBoard::undo_move(const bgf::Move<char>& move) {
 bool FourByFourBoard::is_win(const bgf::Player<char>& player) const {
     char symbol = player.get_symbol();
 
-    // Horizontal, vertical, diagonal down-right, diagonal down-left
     const int dx[] = { 0, 1, 1, 1 };
     const int dy[] = { 1, 0, 1, -1 };
 
@@ -90,7 +86,6 @@ std::unique_ptr<bgf::Board<char>> FourByFourBoard::clone() const {
 std::vector<bgf::Move<char>> FourByFourBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
 
-    // Up, down, left, right
     const int dx[] = { -1, 1, 0, 0 };
     const int dy[] = { 0, 0, -1, 1 };
 
@@ -116,20 +111,43 @@ char FourByFourAIPlayer::opponent_symbol() const {
     return (symbol == 'X') ? 'O' : 'X';
 }
 
+int FourByFourAIPlayer::minimax(bgf::Board<char>& currentBoard, bool maximizing, int depth) const {
+    // is_win() takes a Player reference, not a symbol
+    bgf::Player<char> aiPlayer("AI", symbol, bgf::PlayerType::AI);
+    bgf::Player<char> opponentPlayer("Opponent", opponent_symbol(), bgf::PlayerType::HUMAN);
+
+    if (currentBoard.is_win(aiPlayer))       return 10 - depth;   // AI wins
+    if (currentBoard.is_win(opponentPlayer)) return depth - 10;   // Opponent wins
+    if (currentBoard.is_draw(aiPlayer) || depth >= MAX_DEPTH) return 0;
+
+    auto moves = currentBoard.get_valid_moves(maximizing ? symbol : opponent_symbol());
+    if (moves.empty()) return 0;
+
+    int bestScore = maximizing ? std::numeric_limits<int>::min()
+                               : std::numeric_limits<int>::max();
+
+    for (const auto& move : moves) {
+        if (!currentBoard.update_board(move)) continue;
+
+        int score = minimax(currentBoard, !maximizing, depth + 1);
+
+        currentBoard.undo_move(move);
+
+        if (maximizing ? score > bestScore : score < bestScore)
+            bestScore = score;
+    }
+    return bestScore;
+}
+
 std::optional<bgf::Move<char>> FourByFourAIPlayer::choose_move() {
     const bgf::Board<char>* originalBoard = get_board_ptr();
     if (!originalBoard) return std::nullopt;
 
-    // Separate board for simulation
     auto simBoard = originalBoard->clone();
     if (!simBoard) return std::nullopt;
 
     auto candidates = simBoard->get_valid_moves(symbol);
     if (candidates.empty()) return std::nullopt;
-
-    // is_win() takes a Player reference, not a symbol
-    bgf::Player<char> selfProbe("AI", symbol, bgf::PlayerType::AI);
-    bgf::Player<char> opponentProbe("Opponent", opponent_symbol(), bgf::PlayerType::HUMAN);
 
     int bestScore = std::numeric_limits<int>::min();
     std::optional<bgf::Move<char>> bestMove;
@@ -137,24 +155,7 @@ std::optional<bgf::Move<char>> FourByFourAIPlayer::choose_move() {
     for (const auto& move : candidates) {
         if (!simBoard->update_board(move)) continue;
 
-        int score;
-        if (simBoard->is_win(selfProbe)) {
-            score = 1000;   // immediate win
-        } else {
-            // Count opponent replies that win immediately
-            int opponentThreats = 0;
-            for (const auto& oppMove : simBoard->get_valid_moves(opponent_symbol())) {
-                if (simBoard->update_board(oppMove)) {
-                    if (simBoard->is_win(opponentProbe)) ++opponentThreats;
-                    simBoard->undo_move(oppMove);
-                }
-            }
-
-            // Penalize risky moves, prefer the center
-            score = -100 * opponentThreats
-                    + 6 - std::abs(2 * move.get_x() - 3)
-                        - std::abs(2 * move.get_y() - 3);
-        }
+        int score = minimax(*simBoard, false, 1);
 
         simBoard->undo_move(move);
 

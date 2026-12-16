@@ -37,7 +37,11 @@ public:
 
 class FourByFourAIPlayer : public bgf::Player<char> {
 private:
+    static constexpr int MAX_DEPTH = 4;   // search depth limit
+
     char opponent_symbol() const;
+
+    int minimax(bgf::Board<char>& board, bool maximizing, int depth) const;
 
 public:
     FourByFourAIPlayer(std::string name, char symbol);
