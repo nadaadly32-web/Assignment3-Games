@@ -7,7 +7,7 @@
 // ==================== PyramidBoard ====================
 
 PyramidBoard::PyramidBoard() : bgf::Board<char>(3, 5, BLANK) {
-    // Top row: only the middle cell is valid
+    
     for (int c : { 0, 1, 3, 4 }) board[0][c] = INVALID;
     // Middle row: only the three middle cells are valid
     for (int c : { 0, 4 }) board[1][c] = INVALID;
@@ -21,7 +21,6 @@ bool PyramidBoard::update_board(const bgf::Move<char>& move) {
     int x = move.get_x(), y = move.get_y();
     char symbol = static_cast<char>(std::toupper(static_cast<unsigned char>(move.get_symbol())));
 
-    // Reject invalid or occupied cells
     if (!is_valid_cell(x, y) || board[x][y] != BLANK) return false;
 
     board[x][y] = symbol;
@@ -42,15 +41,12 @@ bool PyramidBoard::undo_move(const bgf::Move<char>& move) {
 bool PyramidBoard::is_win(const bgf::Player<char>& player) const {
     char s = static_cast<char>(std::toupper(static_cast<unsigned char>(player.get_symbol())));
 
-    // Horizontal line in the middle row
     if (board[1][1] == s && board[1][2] == s && board[1][3] == s) return true;
 
-    // Horizontal lines in the bottom row
     for (int col = 0; col <= 2; col++)
         if (board[2][col] == s && board[2][col + 1] == s && board[2][col + 2] == s)
             return true;
 
-    // Vertical line, then the two diagonals from the top cell
     if (board[0][2] == s && board[1][2] == s && board[2][2] == s) return true;
     if (board[0][2] == s && board[1][1] == s && board[2][0] == s) return true;
     if (board[0][2] == s && board[1][3] == s && board[2][4] == s) return true;
@@ -84,18 +80,17 @@ PyramidAIPlayer::PyramidAIPlayer(const std::string& name, char symbol)
 
 int PyramidAIPlayer::minimax(bgf::Board<char>& currentBoard, char aiSymbol,
                              char opponentSymbol, bool maximizing, int depth) const {
-    // is_win() takes a Player reference, not a symbol
+
     bgf::Player<char> aiPlayer("AI", aiSymbol, bgf::PlayerType::AI);
     bgf::Player<char> opponentPlayer("Opponent", opponentSymbol, bgf::PlayerType::HUMAN);
 
-    if (currentBoard.is_win(aiPlayer))       return 10 - depth;   // AI wins
-    if (currentBoard.is_win(opponentPlayer)) return depth - 10;   // Opponent wins
-    if (currentBoard.is_draw(aiPlayer))      return 0;            // Draw
+    if (currentBoard.is_win(aiPlayer))       return 10 - depth;  
+    if (currentBoard.is_win(opponentPlayer)) return depth - 10;   
+    if (currentBoard.is_draw(aiPlayer))      return 0;           
 
     auto moves = currentBoard.get_valid_moves(maximizing ? aiSymbol : opponentSymbol);
     if (moves.empty()) return 0;
 
-    // Maximizing: AI wants the highest score; minimizing: opponent wants the lowest
     int bestScore = maximizing ? std::numeric_limits<int>::min()
                                : std::numeric_limits<int>::max();
 
@@ -115,7 +110,6 @@ int PyramidAIPlayer::minimax(bgf::Board<char>& currentBoard, char aiSymbol,
 std::optional<bgf::Move<char>> PyramidAIPlayer::choose_move() {
     if (get_board_ptr() == nullptr) return std::nullopt;
 
-    // Copy of the current board for simulation
     auto simulatedBoard = get_board_ptr()->clone();
     if (!simulatedBoard) return std::nullopt;
 
@@ -149,8 +143,8 @@ PyramidUI::PyramidUI() : bgf::ConsoleUI<char>(3) {}
 
 void PyramidUI::display_board_matrix(const std::vector<std::vector<char>>& matrix) const {
     std::cout << "\n"
-              << "             " << matrix[0][2] << "\n"
-              << "          " << matrix[1][1] << "   " << matrix[1][2] << "   " << matrix[1][3] << "\n"
+              << "               " << matrix[0][2] << "\n"
+              << "           " << matrix[1][1] << "   " << matrix[1][2] << "   " << matrix[1][3] << "\n"
               << "       ";
 
     for (int col = 0; col < 5; col++)
@@ -193,7 +187,6 @@ std::optional<bgf::Move<char>> PyramidUI::get_human_move(const bgf::Player<char>
             continue;
         }
 
-        // Check whether the entered position is a legal move
         const bgf::Board<char>* currentBoard = player.get_board_ptr();
         if (currentBoard == nullptr) return std::nullopt;
 
