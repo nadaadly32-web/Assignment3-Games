@@ -110,7 +110,6 @@ Our AI implementations include:
 
 - **Minimax:** Evaluates possible future moves to select strategic decisions.
 - **Alpha-Beta Pruning:** Optimizes Minimax game-tree searching by eliminating branches that cannot influence the final decision.
-- **Greedy with One-Ply Lookahead:** Evaluates the immediate outcomes of available moves and selects the move that appears most beneficial based on the current game state.
 
 These algorithms demonstrate different approaches to decision-making and show how artificial intelligence can be integrated into the shared game architecture.
 
