@@ -9,8 +9,7 @@
 
 using namespace std;
 
-
-// ==================== DiamondBoard ====================
+// ==================== DiamondBoard ===================
 
 DiamondBoard::DiamondBoard()
     : Board<char>(9, 9, BLANK) {
@@ -283,7 +282,7 @@ DiamondMinimaxPlayer::DiamondMinimaxPlayer(
 }
 
 
-char DiamondMinimaxPlayer::opponent_symbol() const {
+char DiamondMinimaxPlayer::opponent_symbol() const {  
 
     return (this->symbol == 'X') ? 'O' : 'X';
 }
